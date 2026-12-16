@@ -1,0 +1,89 @@
+# À placer dans votre dépôt privé : .github/workflows/veille.yml
+# Trois tournées par jour. La première prépare le digest et l'envoie à 8 h (heure du Bénin) ;
+# si elle échoue, la suivante le rattrape.
+name: veille
+
+on:
+  schedule:
+    # Heures UTC, une de moins qu'au Bénin. GitHub démarre souvent en retard : on part en avance,
+    # et jamais à l'heure pile, où il y a le plus d'attente.
+    - cron: "33 6 * * *"
+    - cron: "33 12 * * *"
+    - cron: "33 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille
+
+env:
+  TZ: Africa/Porto-Novo
+
+jobs:
+  tournee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+        with:
+          repository: 7Pacifique/vigia
+          persist-credentials: false
+
+      - name: Récupérer les réglages
+        uses: actions/checkout@v5
+        with:
+          path: data
+
+      - name: Récupérer la dernière veille
+        working-directory: data
+        run: |
+          # Une branche absente est normale la première fois. Une panne ne l'est pas : continuer
+          # ferait repartir d'une base vide, qui remplacerait ensuite les archives.
+          code=0
+          git ls-remote --exit-code --heads origin veille > /dev/null || code=$?
+          if [ "$code" -eq 0 ]; then
+            git fetch --quiet --depth=1 origin veille
+            git show FETCH_HEAD:vigia.db > vigia.db
+            test -s vigia.db
+          elif [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Installer Vigia
+        run: pip install --quiet .
+
+      - name: Faire la tournée
+        id: tournee
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m vigia tournee --heure 08:00
+
+      - name: Enregistrer la veille
+        # Même après un échec : sans la base, ce qui est déjà parti sur Telegram repartirait.
+        if: always() && steps.tournee.outcome != 'skipped'
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          python -c "import sqlite3; assert sqlite3.connect('data/vigia.db').execute('PRAGMA integrity_check').fetchone()[0] == 'ok'"
+          mkdir "$RUNNER_TEMP/envoi"
+          cp data/vigia.db "$RUNNER_TEMP/envoi/"
+          cd "$RUNNER_TEMP/envoi"
+          git init --quiet --initial-branch=veille
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vigia.db
+          git commit --quiet --message "Veille du $(date '+%d/%m/%Y à %H:%M')"
+          # Un seul commit, remplacé à chaque fois, pour que le dépôt ne grossisse pas.
+          git push --quiet --force "https://x-access-token:$JETON@github.com/$GITHUB_REPOSITORY.git" veille

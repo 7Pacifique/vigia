@@ -1,0 +1,1 @@
+"""Vigia : une veille automatisée."""

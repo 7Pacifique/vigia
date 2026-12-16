@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# clés API
+.env
+
+# votre dossier personnel : base, profil, mots suivis, sources (un dépôt privé à part)
+data/
+
+# outils
+.impeccable/

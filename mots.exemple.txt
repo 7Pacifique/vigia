@@ -1,0 +1,5 @@
+# Copier ce fichier sous le nom data/mots.txt.
+# Un mot ou une expression par ligne. Une alerte part quand un titre le contient.
+# Choisir des mots précis : « Midjourney » plutôt que « image ».
+Midjourney
+Mobile Money

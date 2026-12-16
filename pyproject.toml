@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vigia"
+version = "0.1.0"
+description = "Une veille automatisée : collecter, regrouper, résumer, alerter."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pacifique" }]
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32", "feedparser>=6.0.11", "beautifulsoup4>=4.12", "openai>=3.69,<4", "python-dotenv>=1.0.1", "fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"vigia" = ["web/*", "web/polices/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

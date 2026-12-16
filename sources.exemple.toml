@@ -1,0 +1,654 @@
+# Sources de Vigia, testées le 2026-12-16.
+# type : "rss" (par défaut), "liens" (page sans flux : on suit les nouveaux liens
+# qui correspondent à « motif »), ou le nom d'une API lue à part.
+# « garder » et « exclure » filtrent sur le titre et le texte ; « ^.* » limite la recherche au titre.
+# Pour retirer une source : supprimer son bloc. Pour tout vérifier : python -m vigia sources
+
+[reglages]
+# Nombre maximum de sujets de sport dans « ce qui explose partout ».
+sport_max_tendances = 1
+
+# --- IA et outils ---
+[[source]]
+theme = "ia"
+nom = "OpenAI"
+url = "https://openai.com/news/rss.xml"
+
+[[source]]
+theme = "ia"
+nom = "Google DeepMind"
+url = "https://deepmind.google/blog/rss.xml"
+
+[[source]]
+theme = "ia"
+nom = "Google AI"
+url = "https://blog.google/technology/ai/rss/"
+
+[[source]]
+theme = "ia"
+nom = "Hugging Face"
+url = "https://huggingface.co/blog/feed.xml"
+
+[[source]]
+theme = "ia"
+nom = "Simon Willison"
+url = "https://simonwillison.net/atom/everything/"
+
+[[source]]
+theme = "ia"
+nom = "TechCrunch IA"
+url = "https://techcrunch.com/category/artificial-intelligence/feed/"
+
+[[source]]
+theme = "ia"
+nom = "The Verge IA"
+url = "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+
+[[source]]
+theme = "ia"
+nom = "ActuIA"
+url = "https://www.actuia.com/feed/"
+
+# --- Dev et génie logiciel ---
+[[source]]
+theme = "dev"
+nom = "GitHub Blog"
+url = "https://github.blog/feed/"
+
+[[source]]
+theme = "dev"
+nom = "GitHub Changelog"
+url = "https://github.blog/changelog/feed/"
+
+[[source]]
+theme = "dev"
+nom = "Python Insider"
+url = "https://blog.python.org/feeds/posts/default"
+
+[[source]]
+theme = "dev"
+nom = "Real Python"
+url = "https://realpython.com/atom.xml"
+
+[[source]]
+theme = "dev"
+nom = "Stack Overflow Blog"
+url = "https://stackoverflow.blog/feed/"
+
+[[source]]
+theme = "dev"
+nom = "Martin Fowler"
+url = "https://martinfowler.com/feed.atom"
+
+[[source]]
+theme = "dev"
+nom = "Developpez"
+url = "https://www.developpez.com/index/rss"
+
+[[source]]
+theme = "dev"
+nom = "Le Journal du hacker"
+url = "https://www.journalduhacker.net/rss"
+
+# --- Tech Afrique et Bénin ---
+[[source]]
+theme = "afrique"
+nom = "Agence Ecofin"
+url = "https://www.agenceecofin.com/component/obrss/agence-ecofin-full"
+
+[[source]]
+theme = "afrique"
+nom = "TechCabal"
+url = "https://techcabal.com/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "Disrupt Africa"
+url = "https://disruptafrica.com/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "TechAfrica News"
+url = "https://techafricanews.com/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "Digital Business Africa"
+url = "https://www.digitalbusiness.africa/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "CIO Mag"
+url = "https://cio-mag.com/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "La Nouvelle Tribune"
+url = "https://lanouvelletribune.info/feed/"
+
+[[source]]
+theme = "afrique"
+nom = "24h au Bénin"
+url = "https://www.24haubenin.info/spip.php?page=backend"
+
+# Google News : peu de requêtes à la fois, il bloque vite (erreur 429).
+[[source]]
+theme = "afrique"
+nom = "We Are Tech Africa (Google News)"
+url = "https://news.google.com/rss/search?q=site:wearetech.africa+when:7d&hl=fr&gl=FR&ceid=FR:fr"
+
+[[source]]
+theme = "afrique"
+nom = "Bénin numérique (Google News)"
+url = "https://news.google.com/rss/search?q=(Cotonou+OR+b%C3%A9ninois+OR+%22S%C3%A8m%C3%A8+City%22)+(num%C3%A9rique+OR+startup+OR+%22intelligence+artificielle%22+OR+technologie)+when:7d&hl=fr&gl=FR&ceid=FR:fr"
+
+# --- Opportunités ---
+[[source]]
+theme = "opportunites"
+nom = "Opportunities for Africans"
+url = "https://www.opportunitiesforafricans.com/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "Opportunity Desk"
+url = "https://opportunitydesk.org/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "Devpost"
+type = "devpost"
+url = "https://devpost.com/api/hackathons?status[]=open"
+
+# --- Tendances ---
+[[source]]
+theme = "tendances"
+nom = "Google Trends Bénin"
+type = "trends"
+url = "https://trends.google.com/trending/rss?geo=BJ"
+
+[[source]]
+theme = "tendances"
+nom = "Google Trends France"
+type = "trends"
+url = "https://trends.google.com/trending/rss?geo=FR"
+
+[[source]]
+theme = "tendances"
+nom = "Google Trends États-Unis"
+type = "trends"
+url = "https://trends.google.com/trending/rss?geo=US"
+
+[[source]]
+theme = "tendances"
+nom = "Hacker News"
+type = "hackernews"
+url = "https://hn.algolia.com/api/v1/search?tags=front_page"
+
+[[source]]
+theme = "tendances"
+nom = "GitHub (dépôts de la semaine)"
+type = "github"
+url = "https://api.github.com/search/repositories?q=created:>{il_y_a_7_jours}&sort=stars&order=desc&per_page=10"
+
+[[source]]
+theme = "tendances"
+nom = "Wikipédia FR (pages les plus vues)"
+type = "wikipedia"
+url = "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/fr.wikipedia/all-access/{avant_hier}"
+
+[[source]]
+theme = "tendances"
+nom = "À la une (Google News)"
+url = "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"
+
+# --- Opportunités au Bénin ---
+# Setondji : son robots.txt autorise cette page, mais pas les autres /explore.
+[[source]]
+theme = "opportunites"
+nom = "Setondji Hub"
+type = "liens"
+motif = '^/explore/opportunites/[a-z]_[\w-]+$'
+url = "https://www.setondji.org/explore/opportunites"
+
+[[source]]
+theme = "opportunites"
+nom = "Le Matinal, avis et communiqués"
+url = "https://lematinal.bj/category/avis-et-communiques/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "Le Matinal, annonces"
+url = "https://lematinal.bj/categorie-produit/avis_communique/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "Emploi BSM Groupe"
+url = "https://emploi.bsmgroupe.com/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "SRTB, appels et recrutements"
+url = "https://srtb.bj/appel_offre/feed/"
+
+[[source]]
+theme = "opportunites"
+nom = "ASIN, offres d'emploi"
+exclure = 'Expiré'
+type = "liens"
+motif = '/opportunite/\d+/'
+url = "https://asin.bj/opportunites/offres-emploi/"
+
+[[source]]
+theme = "opportunites"
+nom = "ASIN, appels d'offres"
+exclure = 'Expiré'
+type = "liens"
+motif = '/opportunite/\d+/'
+url = "https://asin.bj/opportunites/appels-offres/"
+
+[[source]]
+theme = "opportunites"
+nom = "Crossing Hurdles"
+type = "liens"
+motif = '^/(jobs|paid-projects)/[\w-]+$'
+url = "https://crossinghurdles.com/jobs"
+
+# --- Chaînes YouTube (flux officiels, avec le nombre de vues) ---
+[[source]]
+theme = "ia"
+nom = "Matthew Berman (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA"
+
+[[source]]
+theme = "ia"
+nom = "Two Minute Papers (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+
+[[source]]
+theme = "ia"
+nom = "AI Explained (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"
+
+[[source]]
+theme = "ia"
+nom = "Matt Wolfe (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g"
+
+[[source]]
+theme = "ia"
+nom = "Underscore_ (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCWedHS9qKebauVIK2J7383g"
+
+[[source]]
+theme = "ia"
+nom = "Defend Intelligence (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCnEHCrot2HkySxMTmDPhZyg"
+
+[[source]]
+theme = "dev"
+nom = "Fireship (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA"
+
+[[source]]
+theme = "dev"
+nom = "The PrimeTime (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCUyeluBRhGPCW4rPe_UvBZQ"
+
+[[source]]
+theme = "dev"
+nom = "ArjanCodes (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCVhQ2NnY5Rskt6UjCUkJ_DA"
+
+[[source]]
+theme = "dev"
+nom = "Grafikart (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCj_iGliGCkLcHSZ8eqVNPDQ"
+
+[[source]]
+theme = "dev"
+nom = "cocadmin (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCVRJ6D343dX-x730MRP8tNw"
+
+[[source]]
+theme = "afrique"
+nom = "BBC Afrique (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCBte7YLdJx-O_YljuvN6whg"
+
+[[source]]
+theme = "afrique"
+nom = "africanews (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC1_E8NeF5QHY2dtdLRBCCLA"
+
+[[source]]
+theme = "afrique"
+nom = "TechCabal (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCfnyOJc7kgjZyxmvEafMQGQ"
+
+[[source]]
+theme = "tendances"
+nom = "France 24 (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCCCPCZNChQdGa9EkATeye4g"
+
+[[source]]
+theme = "tendances"
+nom = "RFI (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCm4fSpMpPIZ9z6KHoezLUAg"
+
+[[source]]
+theme = "tendances"
+nom = "TV5MONDE Info (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCzKH70qfN_yuXq3s91fdwmg"
+
+[[source]]
+theme = "tendances"
+nom = "Le Monde (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCYpRDnhk5H8h16jpS84uqsA"
+
+[[source]]
+theme = "tendances"
+nom = "BFMTV (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCXwDLMDV86ldKoFVc_g8P0g"
+
+[[source]]
+theme = "tendances"
+nom = "HugoDécrypte (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCAcAnMF0OrCtUep3Y4M-ZPw"
+
+[[source]]
+theme = "tendances"
+nom = "Marques Brownlee (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCBJycsmduvYEL83R_U4JriQ"
+
+[[source]]
+theme = "tendances"
+nom = "Veritasium (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA"
+
+[[source]]
+theme = "tendances"
+nom = "Cleo Abram (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC415bOPUcGSamy543abLmRA"
+
+# --- Business et argent ---
+[[source]]
+theme = "business"
+nom = "Financial Afrik"
+url = "https://www.financialafrik.com/feed/"
+
+[[source]]
+theme = "business"
+nom = "How we made it in Africa"
+url = "https://www.howwemadeitinafrica.com/feed/"
+
+[[source]]
+theme = "business"
+nom = "Maddyness"
+url = "https://www.maddyness.com/feed/"
+
+[[source]]
+theme = "business"
+nom = "Le Monde Économie"
+url = "https://www.lemonde.fr/economie/rss_full.xml"
+
+[[source]]
+theme = "business"
+nom = "TechCrunch Startups"
+url = "https://techcrunch.com/category/startups/feed/"
+
+[[source]]
+theme = "business"
+nom = "Harvard Business Review"
+url = "http://feeds.hbr.org/harvardbusiness"
+
+[[source]]
+theme = "business"
+nom = "Alex Hormozi (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCUyDOdBWhC1MCxEjC46d-zw"
+
+[[source]]
+theme = "business"
+nom = "Y Combinator (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCcefcZRL2oaA_uBNeo5UOWg"
+
+[[source]]
+theme = "business"
+nom = "My First Million (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCyaN6mg5u8Cjy2ZI4ikWaug"
+
+[[source]]
+theme = "business"
+nom = "Starter Story (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UChhw6DlKKTQ9mYSpTfXUYqA"
+
+[[source]]
+theme = "business"
+nom = "Ali Abdaal (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOae5nYA7VqaXzerajD0lg"
+
+[[source]]
+theme = "business"
+nom = "Finary (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCRCCAnVyzDTcqNYh0pDcq7Q"
+
+[[source]]
+theme = "business"
+nom = "S'investir (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCjKvFMbYVKOnBDarCtXfEww"
+
+[[source]]
+theme = "business"
+nom = "The Plain Bagel (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCFCEuCsyWP0YkP3CZ3Mr01Q"
+
+# --- Création visuelle, publicité, mode et réseaux sociaux ---
+[[source]]
+theme = "creation"
+nom = "Blog du Modérateur"
+url = "https://www.blogdumoderateur.com/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Siècle Digital"
+url = "https://siecledigital.fr/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Social Media Today"
+url = "https://www.socialmediatoday.com/feeds/news/"
+
+[[source]]
+theme = "creation"
+nom = "Social Media Examiner"
+url = "https://www.socialmediaexaminer.com/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Metricool"
+url = "https://metricool.com/fr/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Creapills"
+url = "https://creapills.com/feed"
+
+[[source]]
+theme = "creation"
+nom = "Digiday"
+url = "https://digiday.com/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Marketing Brew"
+url = "https://www.marketingbrew.com/feed"
+
+[[source]]
+theme = "creation"
+nom = "Creative Bloq"
+url = "https://www.creativebloq.com/feeds.xml"
+
+[[source]]
+theme = "creation"
+nom = "It's Nice That"
+url = "https://feeds2.feedburner.com/itsnicethat/SlXC"
+
+[[source]]
+theme = "creation"
+nom = "Design Week"
+url = "https://www.designweek.co.uk/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Figma"
+url = "https://www.figma.com/blog/feed/atom.xml"
+
+[[source]]
+theme = "creation"
+nom = "Business of Fashion"
+url = "https://www.businessoffashion.com/arc/outboundfeeds/rss/"
+
+[[source]]
+theme = "creation"
+nom = "Glossy"
+url = "https://www.glossy.co/feed/"
+
+[[source]]
+theme = "creation"
+nom = "The Futur (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC-b3c7kxa5vU-bnmaROgvog"
+
+[[source]]
+theme = "creation"
+nom = "Satori Graphics (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCoeJKtPJLoIBqWq4o8TDLpA"
+
+[[source]]
+theme = "creation"
+nom = "PiXimperfect (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCMrvLMUITAImCHMOhX88PYQ"
+
+[[source]]
+theme = "creation"
+nom = "Adobe Creative Cloud (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCL0iAkpqV5YaIVG7xkDtS4Q"
+
+[[source]]
+theme = "creation"
+nom = "Jade Beason (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCLMtjmKyB2ORHx2A06crsmQ"
+
+[[source]]
+theme = "creation"
+nom = "Vanessa Lau (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCdOPzgbosSnbfwd9-iXP2NA"
+
+[[source]]
+theme = "creation"
+nom = "GaryVee (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCctXZhXmG-kf3tlIXgVZUlw"
+
+[[source]]
+theme = "creation"
+nom = "Loïc Prigent (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCU5Z-qPL8Terv_te68esHOw"
+
+# --- Images et vidéos générées par IA ---
+[[source]]
+theme = "creation"
+nom = "ComfyUI"
+url = "https://blog.comfy.org/feed"
+
+[[source]]
+theme = "creation"
+nom = "The Interline"
+url = "https://www.theinterline.com/feed/"
+
+[[source]]
+theme = "creation"
+nom = "PetaPixel, images IA"
+garder = '(?i)^.*\b(AI|generative|Photoshop|Firefly)\b'
+url = "https://petapixel.com/feed/"
+
+[[source]]
+theme = "creation"
+nom = "Runway (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCUBqu_z5uP0AZhYtuyFZB3g"
+
+[[source]]
+theme = "creation"
+nom = "Theoretically Media (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC9Ryt3XOGYBoAJVsBHNGDzA"
+
+[[source]]
+theme = "creation"
+nom = "Future Tech Pilot (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCEuQ7YIThAps6wERHfsY7fQ"
+
+[[source]]
+theme = "creation"
+nom = "Sebastian Kamph (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCvKqTb-65iAmXK59sFNKINQ"
+
+[[source]]
+theme = "creation"
+nom = "Wade McMaster (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCcCzzSbdw5-qmdF_NuTtb2w"
+
+[[source]]
+theme = "creation"
+nom = "Tao Prompts (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCc1qMq2UBJD9cSKbeBwGoZQ"
+
+[[source]]
+theme = "creation"
+nom = "Youri van Hofwegen (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCdR7eGozLjafYMTd2BFnJaQ"
+
+[[source]]
+theme = "creation"
+nom = "Dan Kieft (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCdNj_PP__5kKtjZabuEjbqA"
+
+[[source]]
+theme = "creation"
+nom = "pixaroma (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ"
+
+[[source]]
+theme = "creation"
+nom = "Curious Refuge (YouTube)"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UClnFtyUEaxQOCd1s5NKYGFA"
+
+# --- Missions et emplois à distance ---
+[[source]]
+theme = "opportunites"
+nom = "Codeur.com"
+exclure = '(?i)^.*(apporteur|commercia|prospection|setter|closer|formateur)'
+url = "https://www.codeur.com/projects.rss"
+
+[[source]]
+theme = "opportunites"
+nom = "We Work Remotely, création"
+garder = '(?is)^(?=[^\n]*\b(design|graphi|brand|visual|creative|motion|illustrat|video|junior|intern)).*Lieu accepté : [^.]*(Anywhere|Africa|EMEA)'
+exclure = '(?i)^.*\b(senior|sr|staff|principal|director|head|lead|vp|chief|manager|architect)\b'
+url = "https://weworkremotely.com/categories/remote-design-jobs.rss"
+
+[[source]]
+theme = "opportunites"
+nom = "We Work Remotely, marketing"
+garder = '(?is)^(?=[^\n]*\b(social|community|content|creative|brand|design|video|influencer|creator|media|junior|intern\b|copywrit)).*Lieu accepté : [^.]*(Anywhere|Africa|EMEA)'
+exclure = '(?i)^.*\b(senior|sr|staff|principal|director|head|lead|vp|chief|manager|sales|account|closer)\b'
+url = "https://weworkremotely.com/categories/remote-sales-and-marketing-jobs.rss"
+
+[[source]]
+theme = "opportunites"
+nom = "We Work Remotely, développement"
+garder = '(?is)^(?=[^\n]*\b(web|front|wordpress|shopify|webflow|automation|no.?code|react|python|AI\b|junior|intern\b|freelance)).*Lieu accepté : [^.]*(Anywhere|Africa|EMEA)'
+exclure = '(?i)^.*\b(senior|sr|staff|principal|director|head|lead|vp|chief|manager|architect)\b'
+url = "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss"
+
+[[source]]
+theme = "opportunites"
+nom = "Real Work From Anywhere"
+garder = '(?i)^.*\b(design|graphi|brand|creative|social|community|content|video|web|front|automation|AI\b|python|junior|intern\b|freelance|marketing)'
+exclure = '(?i)^.*\b(senior|sr|staff|principal|director|head|lead|vp|chief|manager|architect)\b'
+url = "https://www.realworkfromanywhere.com/rss.xml"
