@@ -45,7 +45,9 @@ def tournee(con: sqlite3.Connection, sources: list[Source], reglages: dict, prof
     bien = len(pannes) * 2 <= len(resultats)
     essayer("Tri", lambda: trier(con, ia, profil, maintenant))
 
-    if not digest_parti(con, maintenant):
+    if avance(heure, maintenant) > ATTENTE_MAX:
+        dire("Digest : trop tôt, il partira à la prochaine tournée")
+    elif not digest_parti(con, maintenant):
         if not con.execute("SELECT 1 FROM selections WHERE jour = ? AND rubrique = 'essentiel'", (maintenant.date().isoformat(),)).fetchone():
             essayer("Essentiel", lambda: essentiel(con, ia, profil, maintenant))
             essayer("Tendances", lambda: tendances(con, ia, maintenant, reglages.get("sport_max_tendances", 1)))
@@ -57,9 +59,14 @@ def tournee(con: sqlite3.Connection, sources: list[Source], reglages: dict, prof
     return bien
 
 
+def avance(heure: dt.time, maintenant: dt.datetime) -> float:
+    """Secondes qui restent avant cette heure, aujourd'hui ; négatif si elle est passée."""
+    ici = maintenant.astimezone()
+    return (ici.replace(hour=heure.hour, minute=heure.minute, second=0, microsecond=0) - ici).total_seconds()
+
+
 def attendre(heure: dt.time, horloge: Callable[[], dt.datetime], dormir=time.sleep) -> None:
     """GitHub démarre souvent en retard : on part en avance, puis on attend l'heure juste."""
-    ici = horloge().astimezone()
-    reste = (ici.replace(hour=heure.hour, minute=heure.minute, second=0, microsecond=0) - ici).total_seconds()
+    reste = avance(heure, horloge())
     if 0 < reste <= ATTENTE_MAX:
         dormir(reste)

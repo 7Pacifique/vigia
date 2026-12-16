@@ -18,7 +18,7 @@ from vigia.ia import IAIndisponible
 from vigia.lecture import UTC, Article
 from vigia.sources import Source
 
-JOUR = dt.datetime(2026, 12, 16, 6, 40, tzinfo=UTC)
+JOUR = dt.datetime(2026, 12, 16, 7, 40).astimezone().astimezone(UTC)  # 7 h 40, heure locale
 SOURCE = Source("ia", "Blog", "https://b.bj")
 
 
@@ -73,6 +73,12 @@ def test_ia_en_panne_la_collecte_est_gardee_et_le_digest_rattrape_a_midi(con, la
     assert con.execute("SELECT COUNT(*) FROM articles").fetchone()[0] == 1 and lancer.telegram.envoyes == []
     assert lancer(FausseIA(), JOUR + dt.timedelta(hours=6))
     assert len(lancer.telegram.envoyes) == 1
+
+
+def test_une_tournee_de_nuit_ne_prend_pas_la_place_du_digest(con, lancer):
+    assert lancer(FausseIA(), JOUR - dt.timedelta(hours=5)) and lancer.telegram.envoyes == []
+    assert con.execute("SELECT COUNT(*) FROM tris").fetchone()[0] == 1
+    assert lancer(FausseIA()) and len(lancer.telegram.envoyes) == 1
 
 
 @pytest.mark.parametrize("minutes, attente", [(-20, 20 * 60), (5, None), (-120, None)])
