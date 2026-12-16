@@ -113,11 +113,15 @@ function actions(sujet) {
 
 const nomSujet = (sujet) => el("h3", { class: "nom" }, lien(sujet.url, sujet.titre, sujet));
 const conteneur = (sujet, classe = "") => ({ class: `${classe}${sujet.lu ? " lu" : ""}`, "data-groupe": sujet.groupe });
-const classeQuand = (sujet) => `quand${reste(sujet.date_limite) <= PROCHE ? " proche" : ""}`;
+const classeQuand = (sujet) => {
+  const n = reste(sujet.date_limite);
+  return `quand${n >= 0 && n <= PROCHE ? " proche" : ""}`;
+};
 
 function infos(sujet, avecTheme) {
   return el("p", { class: "infos" },
-    sujet.date_limite && el("span", { class: classeQuand(sujet) }, `Avant le ${jourEtMois(sujet.date_limite)}, ${quand(sujet.date_limite)}`),
+    sujet.date_limite && el("span", { class: classeQuand(sujet) }, reste(sujet.date_limite) < 0
+      ? `Terminé depuis le ${jourEtMois(sujet.date_limite)}` : `Avant le ${jourEtMois(sujet.date_limite)}, ${quand(sujet.date_limite)}`),
     TYPES[sujet.type] && el("span", {}, majuscule(sujet.type)),
     avecTheme && el("span", {}, THEMES[sujet.theme]),
     lien(sujet.url, sujet.source, sujet),
